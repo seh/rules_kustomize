@@ -15,6 +15,7 @@ def _kustomize_impl(ctx):
     download_tool(
         version = maximal_selected_version(ctx, "kustomize"),
     )
+    return ctx.extension_metadata(reproducible = True)
 
 kustomize = module_extension(
     implementation = _kustomize_impl,

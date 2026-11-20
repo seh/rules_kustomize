@@ -15,6 +15,7 @@ def _helm_impl(ctx):
     download_tool(
         version = maximal_selected_version(ctx, "helm"),
     )
+    return ctx.extension_metadata(reproducible = True)
 
 helm = module_extension(
     implementation = _helm_impl,
