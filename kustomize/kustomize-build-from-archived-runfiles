@@ -29,4 +29,7 @@ runfiles_archive_file="$(mktemp runfiles-archive-XXXXXX)"
 kustomization_dir="$(mktemp -d kustomization-target-XXXXXX)"
 "${zipper}" x "${runfiles_archive_file}" -d "${kustomization_dir}"
 
-"${kustomize}" build "${kustomization_dir}/$(dirname "${target_file}")" "${@}"
+"${kustomize}" \
+  build \
+  "${kustomization_dir}/$(dirname "${target_file}")" \
+  "${@}"

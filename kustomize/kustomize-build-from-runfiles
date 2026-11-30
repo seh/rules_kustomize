@@ -26,4 +26,7 @@ if [ -z "${target_runfile_path}" ]; then
   exit 1
 fi
 
-"${kustomize}" build "$(dirname "${target_runfile_path}")" "${@}"
+"${kustomize}" \
+  build \
+  "$(dirname "${target_runfile_path}")" \
+  "${@}"

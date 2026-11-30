@@ -200,9 +200,6 @@ def _kustomized_resources_impl(ctx):
         args.add("--load-restrictor", "LoadRestrictionsNone")
     args.add("--output", ctx.outputs.result)
 
-    # Allow inclusion of "--action_env" variables when they're likely to be
-    # significant:
-    use_default_shell_env = len(ctx.attr.env_exports) > 0
     mnemonic = "KustomizeBuild"
     progress_message = "Building the \"{}\" kustomization target {}".format(ctx.label.name, kustomization.target_file)
 
@@ -223,7 +220,7 @@ def _kustomized_resources_impl(ctx):
         tools = [kustomize_tool] +
                 ([helm_tool] if kustomization.requires_helm else []),
         outputs = [ctx.outputs.result],
-        use_default_shell_env = use_default_shell_env,
+        use_default_shell_env = True,
         mnemonic = mnemonic,
         progress_message = progress_message,
         toolchain = _kustomize_toolchain_type,
